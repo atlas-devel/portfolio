@@ -106,7 +106,7 @@ export const workExperience: WorkExperience[] = [
     role: "Technical Fellow",
     organization: "Rwanda ICT Chamber",
     location: "Kigali, Rwanda",
-    period: "2026",
+    period: "September 2026 – November 2026",
     highlights: [
       "Participate in a practical technology fellowship focused on applying technical knowledge in real-world environments.",
       "Support technology-focused activities and initiatives while working with different stakeholders.",
@@ -114,7 +114,7 @@ export const workExperience: WorkExperience[] = [
     ],
   },
   {
-    role: "Frontend Developer Team Lead Intern",
+    role: "Frontend Engineer",
     organization: "Infinity Innovation",
     location: "Remote",
     period: "June 2026 – Present",
