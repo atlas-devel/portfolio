@@ -16,10 +16,10 @@ const ContactMethod = ({
   const content = (
     <>
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#02a94c]/15 text-lg text-[#02a94c]">
-        <Icon />
+        <Icon aria-hidden="true" />
       </span>
       <span className="min-w-0">
-        <span className="block text-[11px] uppercase tracking-wider text-gray-500">
+        <span className="block text-[11px] uppercase tracking-wider text-gray-400">
           {label}
         </span>
         <span className="block truncate text-sm font-medium">{value}</span>
