@@ -7,14 +7,14 @@ import SocialLinks from "./shared/SocialLinks";
 const contactLinks = [
   {
     label: "Phone",
-    value: "+250 787 723 189",
-    href: "tel:+250787723189",
+    value: "+250 787 723 139",
+    href: "tel:+250787723139",
     icon: FaPhone,
   },
   {
     label: "Email",
-    value: "irakamale@gmail.com",
-    href: "mailto:irakamale@gmail.com",
+    value: "irakaramale@gmail.com",
+    href: "mailto:irakaramale@gmail.com",
     icon: MdEmail,
   },
 ];
@@ -25,8 +25,12 @@ const ContactInfoCard = () => (
       <div className="absolute -inset-2 rounded-full bg-gradient-to-br from-[#02a94c]/50 to-cyan-400/20 blur-lg" />
       <img
         src="/leon.jpeg"
-        alt="Leon Irakara"
+        alt="IRAKARAMA Jean Francois Leon"
         className="relative h-full w-full rounded-full border-2 border-[#02a94c]/50 object-cover object-top"
+        width={1080}
+        height={1080}
+        loading="lazy"
+        decoding="async"
       />
     </div>
     <h3 className="text-center text-xl font-bold text-white">Let’s connect</h3>
