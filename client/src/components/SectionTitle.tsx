@@ -13,9 +13,7 @@ interface SectionTitleProps {
 const SectionTitle = ({
   title,
   accent,
-  eyebrow,
   description,
-  icon,
   className = "mb-10",
 }: SectionTitleProps) => {
   const reduceMotion = useReducedMotion();
