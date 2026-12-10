@@ -10,9 +10,13 @@ const AboutPortrait = () => (
   >
     <div className="absolute inset-6 overflow-hidden rounded-[1.5rem]  bg-[#001012]/10 sm:inset-8">
       <img
-        src="/avatar.png"
-        alt="Leon Irakara, frontend developer"
+        src="/avatar.webp"
+        alt="IRAKARAMA Jean Francois Leon, frontend developer based in Kigali"
         className="h-full w-full object-cover object-top grayscale-[15%]"
+        width={1024}
+        height={1024}
+        loading="lazy"
+        decoding="async"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#001012]/90 via-transparent to-transparent" />
     </div>
