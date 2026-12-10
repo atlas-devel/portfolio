@@ -18,7 +18,7 @@ const Background = () => (
               <p className="mt-1 text-sm text-[#02a94c]">
                 {item.qualification}
               </p>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-gray-400">
                 {item.location} · {item.period}
               </p>
               <p className="mt-2 text-sm leading-6 text-gray-400">
