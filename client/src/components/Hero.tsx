@@ -13,15 +13,17 @@ const Hero = () => {
   return (
     <div className="px-4 sm:px-8 lg:px-16 xl:px-28 relative z-10 flex flex-col min-h-screen w-full">
       <NavBar />
-      <HeroContent />
-      <AboutMe />
-      <Skills />
-      <Tools />
-      <Experience />
-      <Project />
-      <Certificates />
-      <Background />
-      <Contacts />
+      <main>
+        <HeroContent />
+        <AboutMe />
+        <Skills />
+        <Tools />
+        <Experience />
+        <Project />
+        <Certificates />
+        <Background />
+        <Contacts />
+      </main>
     </div>
   );
 };
