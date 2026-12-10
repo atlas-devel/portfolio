@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, startTransition, useEffect, useState } from "react";
 
 interface LoaderProps {
   isLoading: boolean;
@@ -21,9 +21,11 @@ const Loader = ({ isLoading, setisLoading }: LoaderProps) => {
         setLoadingPercentage((index / fullText.length) * 100);
       } else {
         window.clearInterval(interval);
-        completionTimer = window.setTimeout(() => setisLoading(false), 350);
+        completionTimer = window.setTimeout(() => {
+          startTransition(() => setisLoading(false));
+        }, 250);
       }
-    }, 95);
+    }, 30);
     return () => {
       window.clearInterval(interval);
       window.clearTimeout(completionTimer);
@@ -40,7 +42,7 @@ const Loader = ({ isLoading, setisLoading }: LoaderProps) => {
         <p className="mb-5 text-xs font-medium uppercase tracking-[0.18em] text-gray-400">
           Atlas portfolio
         </p>
-        <h1 className="min-h-10 font-mono text-2xl font-semibold capitalize text-white sm:text-3xl">
+        <p className="min-h-[6rem] font-mono text-2xl font-semibold capitalize text-white sm:text-3xl">
           {displayText}
           <span
             aria-hidden="true"
@@ -48,7 +50,7 @@ const Loader = ({ isLoading, setisLoading }: LoaderProps) => {
           >
             |
           </span>
-        </h1>
+        </p>
         <div className="mt-8 flex items-center justify-between text-sm text-gray-400">
           <span>{loadingPercentage < 100 ? "Loading..." : "Ready"}</span>
           <span className="tabular-nums">{Math.round(loadingPercentage)}%</span>
