@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /auth/secret/
+
+Sitemap: https://irakarama-leon.dev/sitemap.xml
