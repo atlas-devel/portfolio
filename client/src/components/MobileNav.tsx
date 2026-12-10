@@ -40,7 +40,7 @@ const MobileNav = () => {
         </a>
       </div>
       <div className="text-gray-400 mb-5 px-2 text-sm">
-        <h1>&copy; 2025 Leon(Atlas-Developer) ,Built with passion.</h1>
+        <p>&copy; 2025 Leon(Atlas-Developer) ,Built with passion.</p>
       </div>
     </motion.div>
   );
