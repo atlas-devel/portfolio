@@ -1,4 +1,4 @@
-import { FaBriefcase, FaMapMarkerAlt } from "react-icons/fa";
+import { FaMapMarkerAlt } from "react-icons/fa";
 import { WorkExperience } from "../../assets/data";
 
 const ExperienceCardHeader = ({ item }: { item: WorkExperience }) => (
