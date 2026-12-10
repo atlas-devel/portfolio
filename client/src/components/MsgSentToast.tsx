@@ -27,9 +27,9 @@ const MsgSentToast = () => {
               </span>
             </div>
             <div>
-              <h1 style={{ color: color }} className="text-lg font-semibold ">
+              <p style={{ color: color }} className="text-lg font-semibold ">
                 {message}
-              </h1>
+              </p>
               <p className="text-[15.5px]">{detail}</p>
             </div>
           </div>
