@@ -1,14 +1,27 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import Hero from "./components/Hero";
 import ContextProvider from "./context/GlobalContext";
 import ScrollProgress from "./components/ScrollProgress";
 import MsgSentToast from "./components/MsgSentToast";
 import Loader from "./components/Loader";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
-import Login from "./admin/components/Login";
-import DashBoard from "./admin/components/DashBoard";
 import { useAdminContext } from "./admin/context/AdminContext";
 import { ToastContainer } from "react-toastify";
+import Seo from "./components/Seo";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME } from "./utils/seo";
+
+const Login = lazy(() => import("./admin/components/Login"));
+const DashBoard = lazy(() => import("./admin/components/DashBoard"));
+
+const AdminFallback = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    className="flex min-h-screen items-center justify-center bg-[#001012] text-sm text-gray-400"
+  >
+    Loading…
+  </div>
+);
 
 const App = () => {
   const { userData, isloggedin } = useAdminContext();
@@ -24,20 +37,36 @@ const App = () => {
         <Route
           path="/"
           element={
-            <ContextProvider>
-              <Hero />
-              <MsgSentToast />
-              <ScrollProgress />
-            </ContextProvider>
+            <>
+              <Seo
+                title={DEFAULT_TITLE}
+                description={DEFAULT_DESCRIPTION}
+                path="/"
+              />
+              <ContextProvider>
+                <Hero />
+                <MsgSentToast />
+                <ScrollProgress />
+              </ContextProvider>
+            </>
           }
         />
 
         <Route
           path="/auth/secret/admin-login"
           element={
-            <ContextProvider>
-              <Login />
-            </ContextProvider>
+            <>
+              <Seo
+                title={`Admin Login — ${SITE_NAME}`}
+                path="/auth/secret/admin-login"
+                noindex
+              />
+              <ContextProvider>
+                <Suspense fallback={<AdminFallback />}>
+                  <Login />
+                </Suspense>
+              </ContextProvider>
+            </>
           }
         />
 
@@ -45,7 +74,16 @@ const App = () => {
           path="/auth/secret/admin/dashboard"
           element={
             userData && isloggedin ? (
-              <DashBoard />
+              <>
+                <Seo
+                  title={`Admin Dashboard — ${SITE_NAME}`}
+                  path="/auth/secret/admin/dashboard"
+                  noindex
+                />
+                <Suspense fallback={<AdminFallback />}>
+                  <DashBoard />
+                </Suspense>
+              </>
             ) : (
               <Navigate to="/auth/secret/admin-login" />
             )
