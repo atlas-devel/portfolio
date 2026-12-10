@@ -17,10 +17,15 @@ export const useContactSubmission = () => {
     event.preventDefault();
     if (!formRef.current || isSending) return;
     setIsSending(true);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {
       const values = Object.fromEntries(new FormData(formRef.current).entries());
       const response = await fetch(`${baseUrl}/api/contact/send`, {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(values),
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(values),
+        signal: controller.signal,
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.success) throw new Error(result?.message || `Request failed (${response.status}).`);
@@ -28,8 +33,19 @@ export const useContactSubmission = () => {
       report(true, "Thanks for reaching out. I’ll get back to you soon.");
     } catch (error) {
       console.error("Contact form submission failed", error);
-      report(false, error instanceof Error ? error.message : "Please try again or contact me directly.");
-    } finally { setIsSending(false); }
+      const timedOut = error instanceof Error && error.name === "AbortError";
+      report(
+        false,
+        timedOut
+          ? "The request timed out. Please try again or email me directly at irakaramale@gmail.com."
+          : error instanceof Error
+            ? error.message
+            : "Please try again or contact me directly.",
+      );
+    } finally {
+      window.clearTimeout(timeout);
+      setIsSending(false);
+    }
   };
 
   return { formRef, isSending, submit };
