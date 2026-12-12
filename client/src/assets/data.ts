@@ -93,7 +93,7 @@ export const BackendSkills = [
   { name: "Node.js", rate: 85 },
   { name: "Express.js", rate: 85 },
   { name: "Python", rate: 85 },
-  { name: "Go", rate: 40 },
+  { name: "Go", rate: 90 },
   { name: "PostgreSQL", rate: 80 },
   { name: "Prisma", rate: 75 },
 ];
@@ -139,11 +139,11 @@ export const workExperience: WorkExperience[] = [
   },
   {
     role: "Technical Support & Maintenance",
-    organization: "Smart Ibiruhuko · RIGHT Technical Fellowship",
+    organization: "Smart Ibiruhuko",
     location: "Kigali, Rwanda",
     period: "September 2026 – November 2026",
     highlights: [
-      "Selected for a technical fellowship supporting ICT infrastructure in educational institutions.",
+      "Worked in a technical fellowship providing ICT infrastructure maintenance and technical support to educational institutions.",
       "Performed diagnostics, maintenance, and troubleshooting across more than 20 computers.",
       "Prepared technical reports and documented the work completed during the fellowship.",
     ],
@@ -156,7 +156,7 @@ export const workExperience: WorkExperience[] = [
     highlights: [
       "Contributed to the frontend development of Bobo250, an e-commerce platform.",
       "Improved product browsing and interface usability across shopping workflows.",
-      "Contributed to the payment submission flow with the team.",
+      "Developed the Home, About, and Contact page interfaces for Bobo250.",
     ],
   },
 ];
@@ -167,7 +167,8 @@ export const education = [
     location: "Kigali City, Rwanda",
     qualification: "Advanced Diploma in Information Technology",
     period: "2024 – Present · Expected June 2027",
-    detail: "Currently completing the program, with graduation expected in June 2027.",
+    detail:
+      "Currently completing the program, with graduation expected in June 2027.",
   },
   {
     institution: "World Mission High School",
@@ -193,6 +194,7 @@ export const recognitions = [
 export const languages = [
   { name: "English", level: "Proficient" },
   { name: "Kinyarwanda", level: "Native" },
+  { name: "Russian", level: "Beginner" },
 ];
 
 // navigations Nav Componets

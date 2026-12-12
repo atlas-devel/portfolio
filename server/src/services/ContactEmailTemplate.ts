@@ -179,7 +179,7 @@ Portfolio: ${siteUrlRaw}`,
                 </td>
               </tr>
             </table>
-            <div style="margin-top:12px;font-size:11px;line-height:1.6;color:#8b95a1;">Or simply reply to this email — it goes straight to ${name}.</div>
+            <div style="margin-top:12px;font-size:11px;line-height:1.6;color:#8b95a1;">Or simply reply to this email - it goes straight to ${name}.</div>
           </td>
         </tr>
         <tr>

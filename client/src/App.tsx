@@ -57,7 +57,7 @@ const App = () => {
           element={
             <>
               <Seo
-                title={`Admin Login — ${SITE_NAME}`}
+                title={`Admin Login - ${SITE_NAME}`}
                 path="/auth/secret/admin-login"
                 noindex
               />
@@ -76,7 +76,7 @@ const App = () => {
             userData && isloggedin ? (
               <>
                 <Seo
-                  title={`Admin Dashboard — ${SITE_NAME}`}
+                  title={`Admin Dashboard - ${SITE_NAME}`}
                   path="/auth/secret/admin/dashboard"
                   noindex
                 />
