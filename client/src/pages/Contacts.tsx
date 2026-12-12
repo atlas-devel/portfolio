@@ -12,7 +12,7 @@ const Contacts = () => (
       accent="talk"
       eyebrow="Open to conversations"
       icon={<Mail className="h-4 w-4" />}
-      description="I'm open to opportunities, collaborations, and good conversations about technology. Tell me what is on your mind."
+      description="I'm open to engineering roles, technical collaborations, and conversations about product development. Tell me what you are building."
       className="mb-12"
     />
 

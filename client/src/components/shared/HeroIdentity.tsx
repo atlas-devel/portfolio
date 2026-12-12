@@ -13,7 +13,7 @@ const HeroIdentity = () => (
       </motion.h1>
       <div className="my-2 inline-flex flex-wrap items-center justify-start gap-2 overflow-hidden sm:gap-3">
         <span className="self-start text-gray-300">I am</span>
-        <Typewriter options={{ strings: ["Frontend Developer", "Frontend Team Lead", "Co-Founder & CTO"], autoStart: true, delay: 200, loop: true, wrapperClassName: "bg-gradient-to-r from-[#02a94c] to-cyan-600 bg-clip-text text-lg font-bold text-transparent sm:text-xl", cursorClassName: "origin-bottom text-cyan-600" }} />
+        <Typewriter options={{ strings: ["Full-Stack Engineer", "Technical Lead", "Co-Founder & CTO"], autoStart: true, delay: 200, loop: true, wrapperClassName: "bg-gradient-to-r from-[#02a94c] to-cyan-600 bg-clip-text text-lg font-bold text-transparent sm:text-xl", cursorClassName: "origin-bottom text-cyan-600" }} />
       </div>
     </div>
   </motion.div>

@@ -9,7 +9,7 @@ const HeroWelcomeBadge = () => (
   >
     <HiSparkles className="h-4 w-4 animate-pulse text-[#02a94c]" aria-hidden="true" />
     <p className="welcome-text text-xs font-semibold tracking-wide text-gray-200 sm:text-sm">
-      Frontend Developer &amp; Team Lead
+      Full-Stack Software Engineer &amp; Technical Lead
     </p>
   </motion.div>
 );

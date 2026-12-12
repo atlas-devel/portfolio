@@ -11,7 +11,11 @@ import {
   SiExpress,
   SiGo,
   SiNextdotjs,
+  SiMysql,
+  SiMongodb,
+  SiReacthookform,
 } from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 import { FaReact, FaHtml5, FaCss3Alt, FaJs, FaNodeJs } from "react-icons/fa";
 import { SiTypescript, SiPostgresql, SiPrisma } from "react-icons/si";
 
@@ -63,11 +67,15 @@ export const skillIcons = [
   { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#38B2AC" },
   { name: "GitHub", Icon: FaGithub, color: "#ffffff" },
   { name: "Python", Icon: SiPython, color: "#3776AB" },
-  { name: "Golang", Icon: SiGo, color: "#00ADD8" },
+  { name: "Go", Icon: SiGo, color: "#00ADD8" },
   { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
   { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   { name: "PostgreSQL", Icon: SiPostgresql, color: "#336791" },
+  { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
+  { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
   { name: "Prisma ORM", Icon: SiPrisma, color: "#0EA5A9" },
+  { name: "React Hook Form", Icon: SiReacthookform, color: "#EC5990" },
+  { name: "VS Code", Icon: VscVscode, color: "#007ACC" },
 ];
 
 export const frontEndSkills = [
@@ -77,15 +85,15 @@ export const frontEndSkills = [
   { name: "React.js", rate: 85 },
   { name: "Next.js", rate: 80 },
   { name: "Tailwind CSS", rate: 85 },
-  { name: "Framer Motion", rate: 70 },
-  { name: "Responsive Design", rate: 90 },
+  { name: "Zustand", rate: 70 },
+  { name: "React Hook Form", rate: 90 },
 ];
 
 export const BackendSkills = [
   { name: "Node.js", rate: 85 },
   { name: "Express.js", rate: 85 },
-  { name: "REST APIs", rate: 85 },
-  { name: "Golang (Basic)", rate: 40 },
+  { name: "Python", rate: 85 },
+  { name: "Go", rate: 40 },
   { name: "PostgreSQL", rate: 80 },
   { name: "Prisma", rate: 75 },
 ];
@@ -94,8 +102,8 @@ export const toolsAndTech = [
   { name: "TanStack Query", rate: 80 },
   { name: "REST APIs", rate: 90 },
   { name: "Git & GitHub", rate: 90 },
-  { name: "Responsive Design", rate: 95 },
-  { name: "Figma (Basic)", rate: 60 },
+  { name: "VS Code", rate: 95 },
+  { name: "MySQL", rate: 60 },
 ];
 
 export interface WorkExperience {
@@ -108,47 +116,47 @@ export interface WorkExperience {
 
 export const workExperience: WorkExperience[] = [
   {
-    role: "Technical Fellow",
-    organization: "Rwanda ICT Chamber",
+    role: "Co-Founder, CTO & Full-Stack Engineer",
+    organization: "9Coll",
     location: "Kigali, Rwanda",
-    period: "2026 September – November 2026",
+    period: "April 2026 – Present",
     highlights: [
-      "Participate in a practical technology fellowship focused on applying technical knowledge in real-world environments.",
-      "Support technology-focused activities and initiatives while working with different stakeholders.",
-      "Strengthen communication, practical problem-solving, and the ability to apply IT knowledge beyond the classroom.",
+      "Contribute to the company’s technical direction and engineering decisions.",
+      "Build software solutions across frontend and backend as part of the product team.",
+      "Support product development and help turn requirements into practical technical plans.",
     ],
   },
   {
-    role: "Frontend Engineer",
-    organization: "Infinity Innovation",
+    role: "Frontend Engineer & Team Lead",
+    organization: "Infinity Innovations",
     location: "Remote",
     period: "June 2026 – October 2026",
     highlights: [
-      "Lead frontend work across the intern team and coordinate project tasks.",
-      "Build responsive interfaces and reusable components with Next.js, React, and Tailwind CSS.",
-      "Review code and help the team follow consistent frontend standards.",
+      "Led frontend development and coordinated implementation tasks across the team.",
+      "Built and reviewed code with React, Next.js, TypeScript, and Tailwind CSS.",
+      "Supported other developers and contributed to the Fast2Hire frontend migration.",
     ],
   },
   {
-    role: "Co-Founder & CTO",
-    organization: "9call",
+    role: "Technical Support & Maintenance",
+    organization: "Smart Ibiruhuko · RIGHT Technical Fellowship",
     location: "Kigali, Rwanda",
-    period: "January 2026 – Present",
+    period: "September 2026 – November 2026",
     highlights: [
-      "Contribute primarily to frontend development across company projects.",
-      "Build responsive interfaces and connect applications to backend APIs.",
-      "Help shape the technical direction and plan features with the team.",
+      "Selected for a technical fellowship supporting ICT infrastructure in educational institutions.",
+      "Performed diagnostics, maintenance, and troubleshooting across more than 20 computers.",
+      "Prepared technical reports and documented the work completed during the fellowship.",
     ],
   },
   {
     role: "Frontend Developer Intern",
     organization: "Mastery Hub Rwanda",
     location: "Kigali, Rwanda",
-    period: "April 2026 – June 2026",
+    period: "May 2026 – June 2026",
     highlights: [
-      "Worked with other interns to redesign Bobo250, an electronics e-commerce platform.",
-      "Improved product browsing and contributed to the payment submission flow.",
-      "Helped test, refine, and deliver the updated platform to the company.",
+      "Contributed to the frontend development of Bobo250, an e-commerce platform.",
+      "Improved product browsing and interface usability across shopping workflows.",
+      "Contributed to the payment submission flow with the team.",
     ],
   },
 ];
@@ -158,13 +166,13 @@ export const education = [
     institution: "RP College of Kigali",
     location: "Kigali City, Rwanda",
     qualification: "Advanced Diploma in Information Technology",
-    period: "2024 – Present · Final Year",
-    detail: "Currently completing the final year of the program.",
+    period: "2024 – Present · Expected June 2027",
+    detail: "Currently completing the program, with graduation expected in June 2027.",
   },
   {
     institution: "World Mission High School",
     location: "Kigali City, Rwanda",
-    qualification: "A2 Certificate",
+    qualification: "Advanced Level Certificate (A2)",
     period: "2021 – 2023",
     detail:
       "Finished in the top 3 of the class and served as Class Monitor for two years.",

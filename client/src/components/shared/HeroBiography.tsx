@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import useExpandableText from "../../hooks/useExpandableText";
 
 const biography =
-  "I am a final-year Information Technology student at RP College of Kigali, a frontend developer, and Co-Founder & CTO at 9call. I build responsive web products with React, Next.js, TypeScript, and Tailwind CSS, and enjoy leading frontend work with collaborative teams.";
+  "I am a full-stack software engineer and technical lead with experience building web applications across frontend and backend. I work with React, Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and Prisma, and I currently serve as Co-Founder and CTO at 9Coll.";
 
 const HeroBiography = () => {
   const { expanded, toggle } = useExpandableText(biography);
@@ -14,11 +14,11 @@ const HeroBiography = () => {
         transition={{ duration: 0.7 }}
         className={`mt-1 md:mt-3 text-sm leading-relaxed text-gray-400/90 sm:text-base ${expanded ? "line-clamp-none" : "line-clamp-3 lg:line-clamp-none"}`}
       >
-        I am a final-year Information Technology student at{" "}
-        <span className="font-medium text-[#02a94c]">RP College of Kigali</span>
-        , a frontend developer, and Co-Founder &amp; CTO at 9call. I build
-        responsive web products with React, Next.js, TypeScript, and Tailwind
-        CSS, and enjoy leading frontend work with collaborative teams.
+        I am a full-stack software engineer and technical lead with experience
+        building web applications across frontend and backend. I work with React,
+        Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and Prisma, and I
+        currently serve as Co-Founder and CTO at{" "}
+        <span className="font-medium text-[#02a94c]">9Coll</span>.
       </motion.p>
       <button
         type="button"

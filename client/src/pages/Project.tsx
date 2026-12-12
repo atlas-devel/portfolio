@@ -10,7 +10,7 @@ const Project = () => {
 
   return (
     <section id="projects" className="mb-16 scroll-mt-24 py-12">
-      <SectionTitle title="Recent" accent="works" eyebrow="Selected work" description="A selection of products I have helped build with teams across recruitment, e-commerce, and property technology." className="mb-10" />
+      <SectionTitle title="Recent" accent="works" eyebrow="Selected work" description="Selected products I have helped build across recruitment, e-commerce, and property technology, from frontend delivery to full-stack development." className="mb-10" />
       <ProjectFilters stacks={display.stacks} activeStack={display.activeStack} onSelect={display.selectStack} />
       <ProjectCollection projects={display.projects} visibleProjects={display.visible} showAll={display.showAll} onToggle={display.toggleAll} limit={display.limit} />
     </section>

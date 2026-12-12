@@ -35,8 +35,8 @@ const ContactInfoCard = () => (
     </div>
     <h3 className="text-center text-xl font-bold text-white">Let’s connect</h3>
     <p className="mt-2 text-center text-sm leading-6 text-gray-400">
-      Based in Kigali and open to meaningful projects, collaborations, and
-      conversations.
+      Based in Kigali and open to engineering roles, product work, and technical
+      collaborations.
     </p>
 
     <div className="mt-7 space-y-3">

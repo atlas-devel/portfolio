@@ -11,7 +11,7 @@ const AboutPortrait = () => (
     <div className="absolute inset-6 overflow-hidden rounded-[1.5rem]  bg-[#001012]/10 sm:inset-8">
       <img
         src="/avatar.webp"
-        alt="IRAKARAMA Jean Francois Leon, frontend developer based in Kigali"
+        alt="IRAKARAMA Jean Francois Leon, full-stack software engineer based in Kigali"
         className="h-full w-full object-cover object-top grayscale-[15%]"
         width={1024}
         height={1024}
@@ -27,7 +27,7 @@ const AboutPortrait = () => (
       <div>
         <p className="text-sm font-semibold text-white">Kigali, Rwanda</p>
         <p className="mt-0.5 text-xs text-gray-400">
-          Building for people and teams
+          Building products end to end
         </p>
       </div>
     </div>
