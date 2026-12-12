@@ -8,7 +8,7 @@ export const useContactSubmission = () => {
   const { baseUrl, setShowToast, setToastInfo } = useGlobalContext();
 
   const report = (success: boolean, detail: string) => {
-    setToastInfo({ message: success ? "Message sent" : "Message not sent", detail, color: success ? "#12b782" : "#e53935", Icon: createElement(success ? MdDone : MdErrorOutline), iconBg: success ? "#3cc59a" : "#e53935" });
+    setToastInfo({ message: success ? "Message sent" : "Message not sent", detail, color: success ? "#02a94c" : "#ef4444", Icon: createElement(success ? MdDone : MdErrorOutline) });
     setShowToast(true);
     window.setTimeout(() => setShowToast(false), 5000);
   };
@@ -35,7 +35,7 @@ export const useContactSubmission = () => {
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.success) throw new Error(result?.message || `Request failed (${response.status}).`);
       formRef.current.reset();
-      report(true, "Thanks for reaching out. I’ll get back to you soon.");
+      report(true, "Thanks for reaching out. I’ll get back to you as soon as possible.");
     } catch (error) {
       console.error("Contact form submission failed", error);
       const timedOut = error instanceof Error && error.name === "AbortError";
