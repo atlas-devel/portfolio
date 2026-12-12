@@ -20,7 +20,12 @@ export const useContactSubmission = () => {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {
-      const values = Object.fromEntries(new FormData(formRef.current).entries());
+      const values = Object.fromEntries(
+        Array.from(new FormData(formRef.current).entries()).map(([key, value]) => [
+          key,
+          typeof value === "string" ? value.trim() : value,
+        ]),
+      );
       const response = await fetch(`${baseUrl}/api/contact/send`, {
         method: "POST",
         headers: { "content-type": "application/json" },

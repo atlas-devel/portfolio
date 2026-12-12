@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { sendContactMessage } from "../services/ContactService";
 
 const isText = (value: unknown): value is string => typeof value === "string";
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const submitContactMessage = async (req: Request, res: Response): Promise<void> => {
   const { user_name, user_lastname, email, message, website } = req.body ?? {};
@@ -17,8 +18,24 @@ export const submitContactMessage = async (req: Request, res: Response): Promise
   const lastName = user_lastname.trim();
   const senderEmail = email.trim();
   const content = message.trim();
-  if (!firstName || !lastName || firstName.length > 100 || lastName.length > 100 || content.length < 5 || content.length > 5000 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
-    res.status(400).json({ success: false, message: "Please provide valid contact details and a message." });
+  if (!firstName || !lastName) {
+    res.status(400).json({ success: false, message: "Please enter your first and last name." });
+    return;
+  }
+  if (firstName.length > 100 || lastName.length > 100) {
+    res.status(400).json({ success: false, message: "Please keep each name under 100 characters." });
+    return;
+  }
+  if (!emailPattern.test(senderEmail)) {
+    res.status(400).json({ success: false, message: "Please enter a valid email address." });
+    return;
+  }
+  if (!content) {
+    res.status(400).json({ success: false, message: "Please write a message before sending." });
+    return;
+  }
+  if (content.length > 5000) {
+    res.status(400).json({ success: false, message: "Please keep your message under 5,000 characters." });
     return;
   }
   try {
