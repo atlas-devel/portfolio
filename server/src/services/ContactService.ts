@@ -1,7 +1,5 @@
-import {
-  createContactConfirmationEmail,
-  createContactEmail,
-} from "./ContactEmailTemplate";
+import { createContactEmail } from "./ContactEmailTemplate";
+import { createContactConfirmationEmail } from "./ContactConfirmationTemplate";
 
 export interface ContactMessage {
   firstName: string;
