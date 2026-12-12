@@ -34,7 +34,7 @@ export const sendContactMessage = async (
     body: JSON.stringify({
       from:
         process.env.RESEND_FROM_EMAIL ||
-        "Portfolio Contact <onboarding@resend.dev>",
+        "Portfolio Contact <contact@irakarama-leon.dev>",
       to: [getRecipient()],
       reply_to: contact.email,
       subject: `New portfolio message from ${name}`,
