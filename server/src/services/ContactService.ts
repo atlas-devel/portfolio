@@ -1,4 +1,3 @@
-import nodemailer from "nodemailer";
 import { createContactEmail } from "./ContactEmailTemplate";
 
 export interface ContactMessage {
@@ -17,21 +16,19 @@ const getRecipient = (): string => {
   return to;
 };
 
-interface EmailContent {
-  text: string;
-  html: string;
-}
-
-// HTTP email APIs work on hosts that block outbound SMTP (e.g. Render free).
-const sendWithResend = async (
+export const sendContactMessage = async (
   contact: ContactMessage,
-  name: string,
-  content: EmailContent,
 ): Promise<void> => {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("Contact email is not configured.");
+
+  const name = formatName(contact);
+  const content = createContactEmail(contact);
+
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
@@ -40,7 +37,7 @@ const sendWithResend = async (
         "Portfolio Contact <onboarding@resend.dev>",
       to: [getRecipient()],
       reply_to: contact.email,
-      subject: `Portfolio message from ${name}`,
+      subject: `New portfolio message from ${name}`,
       text: content.text,
       html: content.html,
     }),
@@ -53,50 +50,4 @@ const sendWithResend = async (
       `Email API error ${response.status}${detail ? `: ${detail.slice(0, 300)}` : ""}`,
     );
   }
-};
-
-const sendWithSmtp = async (
-  contact: ContactMessage,
-  name: string,
-  content: EmailContent,
-): Promise<void> => {
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  const to = getRecipient();
-  if (!host || !user || !pass) throw new Error("Contact email is not configured.");
-
-  const port = Number(process.env.SMTP_PORT || 587);
-  const transport = nodemailer.createTransport({
-    host,
-    port,
-    secure: process.env.SMTP_SECURE === "true" || port === 465,
-    auth: { user, pass },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 20_000,
-  });
-
-  await transport.sendMail({
-    from: process.env.CONTACT_FROM_EMAIL || user,
-    to,
-    replyTo: contact.email,
-    subject: `Portfolio message from ${name}`,
-    text: content.text,
-    html: content.html,
-  });
-};
-
-export const sendContactMessage = async (
-  contact: ContactMessage,
-): Promise<void> => {
-  const name = formatName(contact);
-  const content = createContactEmail(contact);
-
-  if (process.env.RESEND_API_KEY) {
-    await sendWithResend(contact, name, content);
-    return;
-  }
-
-  await sendWithSmtp(contact, name, content);
 };
